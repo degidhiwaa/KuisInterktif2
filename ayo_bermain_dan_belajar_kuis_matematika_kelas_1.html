@@ -1,0 +1,1022 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ayo Bermain dan Belajar! - Kuis Matematika Kelas 1</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@600;700;800&display=swap');
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: linear-gradient(180deg, #FEF9E7 0%, #E8F8F5 100%);
+      min-height: 100vh;
+    }
+
+    h1, h2, h3, .font-playful {
+      font-family: 'Fredoka', 'Nunito', sans-serif;
+    }
+
+    .num-box {
+      width: 56px;
+      height: 56px;
+      font-size: 1.65rem;
+      font-weight: 800;
+      text-align: center;
+      border-radius: 16px;
+      border: 3px solid #93C5FD;
+      background: #FFFFFF;
+      color: #1E3A8A;
+      transition: all 0.2s ease;
+      cursor: pointer;
+      outline: none;
+      -moz-appearance: textfield;
+    }
+
+    .num-box::-webkit-outer-spin-button,
+    .num-box::-webkit-inner-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+
+    .num-box:focus, .num-box.active-box {
+      border-color: #F59E0B;
+      background: #FFFBEB;
+      box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.25);
+      transform: scale(1.06);
+    }
+
+    .num-box.correct-box {
+      border-color: #10B981;
+      background: #D1FAE5;
+      color: #065F46;
+    }
+
+    .num-box.wrong-box {
+      border-color: #EF4444;
+      background: #FEE2E2;
+      color: #991B1B;
+      animation: wiggle 0.35s ease;
+    }
+
+    .num-box-sm {
+      width: 48px;
+      height: 48px;
+      font-size: 1.35rem;
+      border-radius: 14px;
+    }
+
+    @keyframes wiggle {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-5px); }
+      50% { transform: translateX(5px); }
+      75% { transform: translateX(-4px); }
+    }
+
+    @keyframes bounceSlow {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+
+    .bounce-slow {
+      animation: bounceSlow 2.6s ease-in-out infinite;
+    }
+
+    .tap-item {
+      transition: transform 0.15s ease, filter 0.15s ease;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .tap-item:active {
+      transform: scale(0.9);
+    }
+
+    .tap-item.counted {
+      transform: scale(1.12);
+      filter: drop-shadow(0 4px 6px rgba(245, 158, 11, 0.45));
+    }
+
+    .keypad-btn {
+      transition: transform 0.1s ease, background-color 0.15s ease;
+      user-select: none;
+    }
+
+    .keypad-btn:active {
+      transform: scale(0.92);
+    }
+  </style>
+</head>
+<body class="text-slate-800 antialiased pb-10">
+
+  <!-- Top Green Banner -->
+  <div class="h-3 bg-emerald-600 w-full"></div>
+
+  <div class="max-w-3xl mx-auto px-4 pt-4">
+    <!-- Header Card -->
+    <header class="bg-white rounded-3xl shadow-md border-4 border-emerald-200 p-4 sm:p-5 mb-5 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-3 sm:gap-4">
+        <!-- Cute Capybara Mascot SVG -->
+        <div class="w-16 h-16 sm:w-20 sm:h-20 flex-shrink-0 bounce-slow" aria-hidden="true">
+          <svg viewBox="0 0 120 120" class="w-full h-full">
+            <!-- Body -->
+            <ellipse cx="60" cy="86" rx="34" ry="26" fill="#C68642" stroke="#7C4D1E" stroke-width="3"/>
+            <!-- Green Bandana -->
+            <path d="M32 74 Q60 92 88 74 L74 96 Q60 102 46 96 Z" fill="#22C55E" stroke="#15803D" stroke-width="2.5"/>
+            <path d="M58 84 Q62 80 65 85 Q61 90 58 84 Z" fill="#DCFCE7"/>
+            <!-- Head -->
+            <ellipse cx="60" cy="50" rx="32" ry="26" fill="#D49452" stroke="#7C4D1E" stroke-width="3"/>
+            <!-- Ears -->
+            <ellipse cx="35" cy="30" rx="8" ry="10" fill="#B67636" stroke="#7C4D1E" stroke-width="2.5"/>
+            <ellipse cx="85" cy="30" rx="8" ry="10" fill="#B67636" stroke="#7C4D1E" stroke-width="2.5"/>
+            <!-- Snout -->
+            <ellipse cx="60" cy="57" rx="16" ry="12" fill="#E6B17A" stroke="#7C4D1E" stroke-width="2"/>
+            <!-- Eyes -->
+            <circle cx="46" cy="45" r="3.8" fill="#291A0D"/>
+            <circle cx="47.2" cy="43.8" r="1.2" fill="#FFFFFF"/>
+            <circle cx="74" cy="45" r="3.8" fill="#291A0D"/>
+            <circle cx="75.2" cy="43.8" r="1.2" fill="#FFFFFF"/>
+            <!-- Nose & Smile -->
+            <ellipse cx="60" cy="53" rx="4.5" ry="3" fill="#4A2C11"/>
+            <path d="M54 60 Q60 66 66 60" fill="none" stroke="#4A2C11" stroke-width="2.5" stroke-linecap="round"/>
+            <!-- Blush -->
+            <ellipse cx="39" cy="53" rx="4.5" ry="2.5" fill="#FCA5A5" opacity="0.7"/>
+            <ellipse cx="81" cy="53" rx="4.5" ry="2.5" fill="#FCA5A5" opacity="0.7"/>
+            <!-- Raised Paw -->
+            <ellipse cx="94" cy="70" rx="8" ry="11" fill="#C68642" stroke="#7C4D1E" stroke-width="2.5" transform="rotate(-20 94 70)"/>
+          </svg>
+        </div>
+        <div>
+          <span class="inline-block bg-emerald-100 text-emerald-800 text-xs font-bold px-3 py-1 rounded-full mb-1">
+            Matematika Kelas 1 SD
+          </span>
+          <h1 class="text-2xl sm:text-3xl font-bold text-emerald-700 leading-tight">
+            Ayo Bermain dan Belajar!
+          </h1>
+          <p class="text-sm text-slate-600 font-semibold">
+            Bersama Kapi si Kapibara, ayo kumpulkan 3 bintang emas! ⭐
+          </p>
+        </div>
+      </div>
+
+      <!-- Controls: Sound -->
+      <div class="flex items-center gap-2 self-end sm:self-center">
+        <button id="soundToggleBtn" type="button"
+          class="flex items-center gap-1.5 px-3 py-2 rounded-2xl bg-amber-100 hover:bg-amber-200 text-amber-900 font-bold text-sm border-2 border-amber-300 transition">
+          <span id="soundIcon">🔊</span>
+          <span id="soundLabel">Suara: Nyala</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Progress Stars Bar -->
+    <div id="progressBar" class="bg-white rounded-2xl shadow-sm border-2 border-sky-200 px-4 py-3 mb-5 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2">
+        <span class="text-sm font-bold text-sky-800">Soal:</span>
+        <div class="flex items-center gap-2" id="stepPills">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+      <div class="flex items-center gap-1.5 bg-amber-50 px-3 py-1.5 rounded-xl border border-amber-200">
+        <span class="text-sm font-bold text-amber-800">Bintangku:</span>
+        <span id="starCountText" class="text-base font-extrabold text-amber-600">0 / 3</span>
+        <span>⭐</span>
+      </div>
+    </div>
+
+    <!-- Main Quiz Card -->
+    <main id="quizContainer" class="bg-white rounded-3xl shadow-lg border-4 border-emerald-200 p-5 sm:p-7">
+      <!-- Question Header -->
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+        <div class="flex items-center gap-3">
+          <div id="questionBadge" class="w-12 h-12 rounded-2xl bg-amber-400 text-white font-playful font-bold text-2xl flex items-center justify-center shadow-sm border-2 border-amber-500">
+            1
+          </div>
+          <div>
+            <p id="questionTopic" class="text-xs font-extrabold uppercase tracking-wider text-emerald-600">
+              Ayo Amati Gambar!
+            </p>
+            <h2 id="questionTitle" class="text-xl sm:text-2xl font-bold text-slate-800">
+              Menghitung Bunga
+            </h2>
+          </div>
+        </div>
+
+        <button id="readAloudBtn" type="button"
+          class="flex items-center gap-2 px-4 py-2 rounded-2xl bg-sky-100 hover:bg-sky-200 text-sky-800 font-bold text-sm border-2 border-sky-300 transition">
+          <span>🗣️</span>
+          <span>Bacakan Soal</span>
+        </button>
+      </div>
+
+      <!-- Kid-friendly Prompt Box -->
+      <div class="bg-emerald-50 border-2 border-emerald-200 rounded-2xl p-4 mb-5">
+        <p id="questionPrompt" class="text-lg sm:text-xl font-bold text-slate-800 leading-relaxed">
+          <!-- Prompt text -->
+        </p>
+        <p id="questionHint" class="text-sm font-semibold text-emerald-700 mt-1.5">
+          <!-- Helper tip -->
+        </p>
+      </div>
+
+      <!-- Visual Illustration Area -->
+      <div id="visualStage" class="bg-sky-50 border-2 border-sky-200 rounded-2xl p-4 sm:p-6 mb-5 flex flex-col items-center justify-center">
+        <!-- Rendered by JS -->
+      </div>
+
+      <!-- Interactive Answer Inputs Area -->
+      <div id="answerArea" class="bg-amber-50/60 border-2 border-amber-200 rounded-2xl p-4 sm:p-5 mb-5">
+        <!-- Rendered by JS -->
+      </div>
+
+      <!-- On-Screen Kid-Friendly Number Pad -->
+      <div id="keypadArea" class="mb-5">
+        <p class="text-xs font-bold text-slate-500 text-center mb-2">
+          Klik kotak angka lalu tekan angka di bawah ini (atau ketik di keyboard):
+        </p>
+        <div class="flex flex-wrap justify-center gap-2 max-w-md mx-auto">
+          <button type="button" data-num="0" class="keypad-btn w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-slate-100 hover:bg-amber-200 border-2 border-slate-300 font-playful font-bold text-xl text-slate-800">0</button>
+          <button type="button" data-num="1" class="keypad-btn w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-slate-100 hover:bg-amber-200 border-2 border-slate-300 font-playful font-bold text-xl text-slate-800">1</button>
+          <button type="button" data-num="2" class="keypad-btn w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-slate-100 hover:bg-amber-200 border-2 border-slate-300 font-playful font-bold text-xl text-slate-800">2</button>
+          <button type="button" data-num="3" class="keypad-btn w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-slate-100 hover:bg-amber-200 border-2 border-slate-300 font-playful font-bold text-xl text-slate-800">3</button>
+          <button type="button" data-num="4" class="keypad-btn w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-slate-100 hover:bg-amber-200 border-2 border-slate-300 font-playful font-bold text-xl text-slate-800">4</button>
+          <button type="button" data-num="5" class="keypad-btn w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-slate-100 hover:bg-amber-200 border-2 border-slate-300 font-playful font-bold text-xl text-slate-800">5</button>
+          <button type="button" data-num="6" class="keypad-btn w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-slate-100 hover:bg-amber-200 border-2 border-slate-300 font-playful font-bold text-xl text-slate-800">6</button>
+          <button type="button" data-num="7" class="keypad-btn w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-slate-100 hover:bg-amber-200 border-2 border-slate-300 font-playful font-bold text-xl text-slate-800">7</button>
+          <button type="button" data-num="8" class="keypad-btn w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-slate-100 hover:bg-amber-200 border-2 border-slate-300 font-playful font-bold text-xl text-slate-800">8</button>
+          <button type="button" data-num="9" class="keypad-btn w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-slate-100 hover:bg-amber-200 border-2 border-slate-300 font-playful font-bold text-xl text-slate-800">9</button>
+          <button type="button" id="keypadClear" class="keypad-btn px-3 h-11 sm:h-12 rounded-xl bg-rose-100 hover:bg-rose-200 border-2 border-rose-300 font-bold text-sm text-rose-800">Hapus ⌫</button>
+        </div>
+      </div>
+
+      <!-- Immediate Feedback & Explanation Box (Hidden initially) -->
+      <div id="feedbackBox" class="hidden rounded-2xl p-4 sm:p-5 mb-5 border-2 transition-all">
+        <div class="flex items-start gap-3">
+          <div id="feedbackIcon" class="text-3xl sm:text-4xl flex-shrink-0">💡</div>
+          <div class="flex-1">
+            <h3 id="feedbackHeading" class="text-lg sm:text-xl font-bold mb-1"></h3>
+            <p id="feedbackText" class="text-base sm:text-lg font-semibold leading-relaxed"></p>
+            <div id="feedbackVisual" class="mt-3"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+        <button id="prevBtn" type="button"
+          class="px-5 py-3 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-base border-2 border-slate-300 transition disabled:opacity-40 disabled:cursor-not-allowed">
+          ⬅️ Sebelumnya
+        </button>
+
+        <div class="flex items-center gap-3 ml-auto">
+          <button id="checkBtn" type="button"
+            class="px-7 py-3.5 rounded-2xl bg-emerald-500 hover:bg-emerald-600 text-white font-playful font-bold text-lg shadow-md border-b-4 border-emerald-700 active:border-b-0 active:translate-y-1 transition">
+            ✅ Cek Jawaban!
+          </button>
+
+          <button id="nextBtn" type="button"
+            class="hidden px-7 py-3.5 rounded-2xl bg-amber-400 hover:bg-amber-500 text-amber-950 font-playful font-bold text-lg shadow-md border-b-4 border-amber-600 active:border-b-0 active:translate-y-1 transition">
+            Soal Berikutnya ➡️
+          </button>
+        </div>
+      </div>
+    </main>
+
+    <!-- Final Summary Screen (Hidden initially) -->
+    <section id="summaryScreen" class="hidden bg-white rounded-3xl shadow-lg border-4 border-amber-300 p-6 sm:p-8 text-center">
+      <div class="text-6xl mb-3">🏆</div>
+      <h2 class="text-3xl font-bold text-emerald-700 mb-2">Hore! Kamu Hebat!</h2>
+      <p id="summaryMessage" class="text-lg font-bold text-slate-700 mb-5"></p>
+
+      <div id="summaryStars" class="flex justify-center gap-4 mb-6">
+        <!-- Rendered by JS -->
+      </div>
+
+      <div class="bg-emerald-50 border-2 border-emerald-200 rounded-2xl p-4 max-w-md mx-auto mb-6 text-left">
+        <p class="font-bold text-emerald-800 mb-2">Catatan Belajarmu Hari Ini:</p>
+        <ul id="summaryList" class="space-y-1.5 text-sm sm:text-base font-semibold text-slate-700">
+          <!-- Rendered by JS -->
+        </ul>
+      </div>
+
+      <button id="restartBtn" type="button"
+        class="px-8 py-4 rounded-2xl bg-emerald-500 hover:bg-emerald-600 text-white font-playful font-bold text-xl shadow-md border-b-4 border-emerald-700 transition">
+        🔄 Main Lagi Yuk!
+      </button>
+    </section>
+  </div>
+
+  <script>
+    // --- Audio Engine (Web Audio API, no external files) ---
+    let soundEnabled = true;
+    let audioCtx = null;
+
+    function getAudioCtx() {
+      if (!audioCtx) {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        if (AudioContext) audioCtx = new AudioContext();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume().catch(() => {});
+      }
+      return audioCtx;
+    }
+
+    function playTone(freq, duration, type = 'sine', delay = 0) {
+      if (!soundEnabled) return;
+      const ctx = getAudioCtx();
+      if (!ctx) return;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, ctx.currentTime + delay);
+      gain.gain.setValueAtTime(0.14, ctx.currentTime + delay);
+      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + delay + duration);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(ctx.currentTime + delay);
+      osc.stop(ctx.currentTime + delay + duration);
+    }
+
+    function playSuccessSound() {
+      playTone(523.25, 0.14, 'triangle', 0);
+      playTone(659.25, 0.14, 'triangle', 0.11);
+      playTone(783.99, 0.25, 'triangle', 0.22);
+    }
+
+    function playWrongSound() {
+      playTone(300, 0.16, 'sine', 0);
+      playTone(240, 0.22, 'sine', 0.14);
+    }
+
+    function playTapSound() {
+      playTone(660, 0.06, 'sine', 0);
+    }
+
+    // --- Quiz Data (Adapted to Grade 1 / Kelas 1 SD) ---
+    const questions = [
+      {
+        id: 1,
+        title: 'Menghitung Bunga',
+        topic: 'Aktivitas 1 • Penjumlahan',
+        prompt: 'Lihat gambar bunga di bawah ini ya! 🌸 Ada bunga di kotak kiri dan bunga di kotak kanan. Ayo hitung semuanya, lalu isi kotak angkanya!',
+        hint: 'Tip: Kamu bisa klik gambar bunganya satu per satu untuk membantu menghitung!',
+        type: 'addition_flowers'
+      },
+      {
+        id: 2,
+        title: 'Ikan yang Pergi',
+        topic: 'Aktivitas 2 • Pengurangan',
+        prompt: 'Lihat gambar ikan di bawah ini! 🐟 Tadinya ada 7 ikan. Lalu 2 ikan berenang pergi (yang diberi tanda silang ❌). Ada berapa ikan yang masih tinggal?',
+        hint: 'Tip: Hitung ikan yang tidak dicoret ya!',
+        type: 'subtraction_fish'
+      },
+      {
+        id: 3,
+        title: 'Rumah Bilangan',
+        topic: 'Aktivitas 3 • Pasangan Bilangan',
+        prompt: 'Lihat Rumah Bilangan ini! 🏠 Atapnya angka 9. Kamar kiri sudah ada angka 6. Berapa angka untuk kamar kanan supaya jumlahnya jadi 9? Lalu isi 4 hitungannya di bawah!',
+        hint: 'Tip: Hitung dari 6 sampai 9 untuk menemukan angka di kamar kanan!',
+        type: 'number_house'
+      }
+    ];
+
+    // --- State ---
+    let currentIdx = 0;
+    let activeInputId = null;
+    const results = [null, null, null];
+    const userAnswers = {
+      q1: { a: '', b: '', sum: '' },
+      q2: { rem: '' },
+      q3: {
+        rightRoom: '',
+        add1a: '', add1b: '', add1c: '',
+        add2a: '', add2b: '', add2c: '',
+        sub1a: '', sub1b: '', sub1c: '',
+        sub2a: '', sub2b: '', sub2c: ''
+      }
+    };
+
+    // --- DOM Elements ---
+    const stepPillsEl = document.getElementById('stepPills');
+    const starCountTextEl = document.getElementById('starCountText');
+    const questionBadgeEl = document.getElementById('questionBadge');
+    const questionTopicEl = document.getElementById('questionTopic');
+    const questionTitleEl = document.getElementById('questionTitle');
+    const questionPromptEl = document.getElementById('questionPrompt');
+    const questionHintEl = document.getElementById('questionHint');
+    const visualStageEl = document.getElementById('visualStage');
+    const answerAreaEl = document.getElementById('answerArea');
+    const feedbackBoxEl = document.getElementById('feedbackBox');
+    const feedbackIconEl = document.getElementById('feedbackIcon');
+    const feedbackHeadingEl = document.getElementById('feedbackHeading');
+    const feedbackTextEl = document.getElementById('feedbackText');
+    const feedbackVisualEl = document.getElementById('feedbackVisual');
+    const prevBtn = document.getElementById('prevBtn');
+    const checkBtn = document.getElementById('checkBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const quizContainer = document.getElementById('quizContainer');
+    const summaryScreen = document.getElementById('summaryScreen');
+    const soundToggleBtn = document.getElementById('soundToggleBtn');
+    const readAloudBtn = document.getElementById('readAloudBtn');
+
+    // --- SVG Helpers ---
+    function flowerSVG(num) {
+      return `
+        <div class="tap-item flex flex-col items-center" onclick="toggleCount(this)" title="Klik untuk hitung">
+          <svg viewBox="0 0 64 64" class="w-11 h-11 sm:w-12 sm:h-12">
+            <circle cx="32" cy="14" r="10" fill="#F472B6"/>
+            <circle cx="49" cy="26" r="10" fill="#F472B6"/>
+            <circle cx="43" cy="46" r="10" fill="#F472B6"/>
+            <circle cx="21" cy="46" r="10" fill="#F472B6"/>
+            <circle cx="15" cy="26" r="10" fill="#F472B6"/>
+            <circle cx="32" cy="32" r="9" fill="#FACC15" stroke="#EAB308" stroke-width="2"/>
+          </svg>
+          <span class="count-badge hidden text-xs font-extrabold bg-amber-400 text-amber-950 px-2 rounded-full -mt-1">${num}</span>
+        </div>
+      `;
+    }
+
+    function fishSVG(crossed, num) {
+      return `
+        <div class="tap-item relative flex flex-col items-center" onclick="toggleCount(this)" title="Klik untuk hitung">
+          <svg viewBox="0 0 80 54" class="w-14 h-10 sm:w-16 sm:h-11 ${crossed ? 'opacity-65' : ''}">
+            <polygon points="58,27 76,12 76,42" fill="#FB923C" stroke="#EA580C" stroke-width="2.5" stroke-linejoin="round"/>
+            <ellipse cx="34" cy="27" rx="26" ry="16" fill="#FDBA74" stroke="#EA580C" stroke-width="2.5"/>
+            <circle cx="20" cy="23" r="3" fill="#1E293B"/>
+            <path d="M14 31 Q19 35 24 31" fill="none" stroke="#9A3412" stroke-width="2" stroke-linecap="round"/>
+            <path d="M35 12 Q42 4 46 13" fill="#FB923C" stroke="#EA580C" stroke-width="2"/>
+            ${crossed ? `
+              <circle cx="40" cy="27" r="18" fill="#FEE2E2" fill-opacity="0.7" stroke="#EF4444" stroke-width="3"/>
+              <line x1="27" y1="14" x2="53" y2="40" stroke="#EF4444" stroke-width="4.5" stroke-linecap="round"/>
+              <line x1="53" y1="14" x2="27" y2="40" stroke="#EF4444" stroke-width="4.5" stroke-linecap="round"/>
+            ` : ''}
+          </svg>
+          ${!crossed ? `<span class="count-badge hidden text-xs font-extrabold bg-amber-400 text-amber-950 px-2 rounded-full -mt-1">${num}</span>` : `<span class="text-[11px] font-bold text-rose-600">pergi</span>`}
+        </div>
+      `;
+    }
+
+    window.toggleCount = function(el) {
+      playTapSound();
+      el.classList.toggle('counted');
+      const badge = el.querySelector('.count-badge');
+      if (badge) {
+        badge.classList.toggle('hidden');
+      }
+    };
+
+    // --- Render Progress ---
+    function renderProgress() {
+      const starsEarned = results.filter(r => r === true).length;
+      starCountTextEl.textContent = `${starsEarned} / ${questions.length}`;
+
+      stepPillsEl.innerHTML = questions.map((q, idx) => {
+        const isCurrent = idx === currentIdx;
+        const isDone = results[idx] === true;
+        let classes = 'w-9 h-9 rounded-full font-playful font-bold text-base flex items-center justify-center border-2 transition cursor-pointer ';
+        if (isCurrent) {
+          classes += 'bg-amber-400 text-amber-950 border-amber-500 scale-110 shadow-sm';
+        } else if (isDone) {
+          classes += 'bg-emerald-500 text-white border-emerald-600';
+        } else {
+          classes += 'bg-slate-100 text-slate-600 border-slate-300 hover:bg-slate-200';
+        }
+        return `<button type="button" onclick="goToQuestion(${idx})" class="${classes}">${isDone && !isCurrent ? '⭐' : q.id}</button>`;
+      }).join('');
+    }
+
+    window.goToQuestion = function(idx) {
+      currentIdx = idx;
+      renderQuestion();
+    };
+
+    // --- Render Question ---
+    function renderQuestion() {
+      const q = questions[currentIdx];
+      questionBadgeEl.textContent = q.id;
+      questionTopicEl.textContent = q.topic;
+      questionTitleEl.textContent = q.title;
+      questionPromptEl.textContent = q.prompt;
+      questionHintEl.textContent = q.hint;
+
+      feedbackBoxEl.classList.add('hidden');
+      nextBtn.classList.add('hidden');
+      checkBtn.classList.remove('hidden');
+
+      prevBtn.disabled = currentIdx === 0;
+      nextBtn.textContent = currentIdx === questions.length - 1 ? 'Lihat Hasilnya! 🏆' : 'Soal Berikutnya ➡️';
+
+      if (q.type === 'addition_flowers') {
+        renderFlowersQuestion();
+      } else if (q.type === 'subtraction_fish') {
+        renderFishQuestion();
+      } else if (q.type === 'number_house') {
+        renderHouseQuestion();
+      }
+
+      bindInputEvents();
+      renderProgress();
+
+      const firstInput = answerAreaEl.querySelector('input');
+      if (firstInput) {
+        setActiveInput(firstInput);
+      }
+
+      if (results[currentIdx] === true) {
+        showFeedback(true, 'Hebat! Jawabanmu sudah benar! ⭐', getCorrectPraise(q.id));
+        nextBtn.classList.remove('hidden');
+      }
+    }
+
+    function renderFlowersQuestion() {
+      let leftFlowers = '';
+      for (let i = 1; i <= 5; i++) leftFlowers += flowerSVG(i);
+      let rightFlowers = '';
+      for (let i = 6; i <= 9; i++) rightFlowers += flowerSVG(i);
+
+      visualStageEl.innerHTML = `
+        <div class="flex flex-wrap items-center justify-center gap-3 sm:gap-4 w-full">
+          <div class="bg-white border-2 border-pink-200 rounded-2xl p-3 flex flex-wrap justify-center gap-1.5 shadow-sm">
+            ${leftFlowers}
+          </div>
+          <div class="w-11 h-11 rounded-full bg-emerald-500 text-white font-playful font-bold text-3xl flex items-center justify-center shadow">
+            +
+          </div>
+          <div class="bg-white border-2 border-pink-200 rounded-2xl p-3 flex flex-wrap justify-center gap-1.5 shadow-sm">
+            ${rightFlowers}
+          </div>
+        </div>
+      `;
+
+      answerAreaEl.innerHTML = `
+        <p class="text-center font-bold text-slate-700 mb-3 text-base sm:text-lg">
+          Isi kotak kalimat matematikanya di bawah ini:
+        </p>
+        <div class="flex flex-wrap items-center justify-center gap-2 sm:gap-3">
+          <input id="q1_a" type="number" inputmode="numeric" value="${userAnswers.q1.a}" placeholder="?" class="num-box" aria-label="Jumlah bunga kotak kiri" />
+          <span class="text-3xl font-extrabold text-emerald-600">+</span>
+          <input id="q1_b" type="number" inputmode="numeric" value="${userAnswers.q1.b}" placeholder="?" class="num-box" aria-label="Jumlah bunga kotak kanan" />
+          <span class="text-3xl font-extrabold text-sky-600">=</span>
+          <input id="q1_sum" type="number" inputmode="numeric" value="${userAnswers.q1.sum}" placeholder="?" class="num-box" aria-label="Jumlah semua bunga" />
+        </div>
+      `;
+    }
+
+    function renderFishQuestion() {
+      visualStageEl.innerHTML = `
+        <div class="bg-white border-2 border-sky-200 rounded-2xl p-4 shadow-sm max-w-md w-full">
+          <div class="grid grid-cols-5 gap-2 justify-items-center mb-2">
+            ${fishSVG(false, 1)}${fishSVG(false, 2)}${fishSVG(false, 3)}${fishSVG(false, 4)}${fishSVG(false, 5)}
+          </div>
+          <div class="flex justify-center gap-4 pt-1 border-t border-dashed border-sky-200">
+            ${fishSVG(true, 6)}${fishSVG(true, 7)}
+          </div>
+        </div>
+      `;
+
+      answerAreaEl.innerHTML = `
+        <p class="text-center font-bold text-slate-700 mb-3 text-base sm:text-lg">
+          Isi sisa ikan yang masih tinggal:
+        </p>
+        <div class="flex flex-wrap items-center justify-center gap-3">
+          <span class="w-14 h-14 rounded-2xl bg-white border-2 border-slate-200 flex items-center justify-center text-2xl font-extrabold text-slate-700">7</span>
+          <span class="text-3xl font-extrabold text-rose-500">−</span>
+          <span class="w-14 h-14 rounded-2xl bg-white border-2 border-slate-200 flex items-center justify-center text-2xl font-extrabold text-slate-700">2</span>
+          <span class="text-3xl font-extrabold text-sky-600">=</span>
+          <input id="q2_rem" type="number" inputmode="numeric" value="${userAnswers.q2.rem}" placeholder="?" class="num-box" aria-label="Sisa ikan" />
+        </div>
+      `;
+    }
+
+    function renderHouseQuestion() {
+      const rightVal = userAnswers.q3.rightRoom || '?';
+      visualStageEl.innerHTML = `
+        <div class="flex flex-col items-center">
+          <div class="relative flex items-center justify-center">
+            <svg viewBox="0 0 240 105" class="w-56 sm:w-64 h-auto drop-shadow-sm">
+              <polygon points="120,6 10,100 230,100" fill="#EF4444" stroke="#B91C1C" stroke-width="4" stroke-linejoin="round"/>
+            </svg>
+            <span class="absolute top-12 text-white font-playful font-bold text-4xl">9</span>
+          </div>
+          <div class="flex w-48 sm:w-56 border-4 border-amber-500 rounded-b-xl overflow-hidden shadow-sm -mt-1 bg-amber-100">
+            <div class="w-1/2 h-24 sm:h-28 flex items-center justify-center border-r-4 border-amber-500 bg-amber-50">
+              <span class="text-3xl sm:text-4xl font-extrabold text-blue-700">6</span>
+            </div>
+            <div class="w-1/2 h-24 sm:h-28 flex items-center justify-center bg-amber-50">
+              <span id="houseRightPreview" class="text-3xl sm:text-4xl font-extrabold text-emerald-600">${rightVal}</span>
+            </div>
+          </div>
+        </div>
+      `;
+
+      const a = userAnswers.q3;
+      answerAreaEl.innerHTML = `
+        <div class="mb-5 pb-4 border-b-2 border-dashed border-amber-300 flex flex-col sm:flex-row items-center justify-center gap-3">
+          <span class="font-bold text-slate-800 text-base sm:text-lg">1. Angka di kamar kanan:</span>
+          <input id="q3_rightRoom" type="number" inputmode="numeric" value="${a.rightRoom}" placeholder="?" class="num-box" aria-label="Angka kamar kanan" />
+        </div>
+
+        <p class="text-center font-bold text-slate-800 mb-3 text-base sm:text-lg">
+          2. Ayo tulis 4 kalimat matematikanya dari angka <strong>9</strong>, <strong>6</strong>, dan kamar kanan:
+        </p>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 max-w-xl mx-auto">
+          <div class="bg-white p-2.5 rounded-2xl border-2 border-emerald-200 flex items-center justify-center gap-1.5">
+            <input id="q3_add1a" type="number" inputmode="numeric" value="${a.add1a}" placeholder="?" class="num-box num-box-sm" />
+            <span class="text-xl font-extrabold text-emerald-600">+</span>
+            <input id="q3_add1b" type="number" inputmode="numeric" value="${a.add1b}" placeholder="?" class="num-box num-box-sm" />
+            <span class="text-xl font-extrabold text-sky-600">=</span>
+            <input id="q3_add1c" type="number" inputmode="numeric" value="${a.add1c}" placeholder="?" class="num-box num-box-sm" />
+          </div>
+
+          <div class="bg-white p-2.5 rounded-2xl border-2 border-emerald-200 flex items-center justify-center gap-1.5">
+            <input id="q3_add2a" type="number" inputmode="numeric" value="${a.add2a}" placeholder="?" class="num-box num-box-sm" />
+            <span class="text-xl font-extrabold text-emerald-600">+</span>
+            <input id="q3_add2b" type="number" inputmode="numeric" value="${a.add2b}" placeholder="?" class="num-box num-box-sm" />
+            <span class="text-xl font-extrabold text-sky-600">=</span>
+            <input id="q3_add2c" type="number" inputmode="numeric" value="${a.add2c}" placeholder="?" class="num-box num-box-sm" />
+          </div>
+
+          <div class="bg-white p-2.5 rounded-2xl border-2 border-rose-200 flex items-center justify-center gap-1.5">
+            <input id="q3_sub1a" type="number" inputmode="numeric" value="${a.sub1a}" placeholder="?" class="num-box num-box-sm" />
+            <span class="text-xl font-extrabold text-rose-500">−</span>
+            <input id="q3_sub1b" type="number" inputmode="numeric" value="${a.sub1b}" placeholder="?" class="num-box num-box-sm" />
+            <span class="text-xl font-extrabold text-sky-600">=</span>
+            <input id="q3_sub1c" type="number" inputmode="numeric" value="${a.sub1c}" placeholder="?" class="num-box num-box-sm" />
+          </div>
+
+          <div class="bg-white p-2.5 rounded-2xl border-2 border-rose-200 flex items-center justify-center gap-1.5">
+            <input id="q3_sub2a" type="number" inputmode="numeric" value="${a.sub2a}" placeholder="?" class="num-box num-box-sm" />
+            <span class="text-xl font-extrabold text-rose-500">−</span>
+            <input id="q3_sub2b" type="number" inputmode="numeric" value="${a.sub2b}" placeholder="?" class="num-box num-box-sm" />
+            <span class="text-xl font-extrabold text-sky-600">=</span>
+            <input id="q3_sub2c" type="number" inputmode="numeric" value="${a.sub2c}" placeholder="?" class="num-box num-box-sm" />
+          </div>
+        </div>
+      `;
+    }
+
+    // --- Input Handling & Sync ---
+    function setActiveInput(inputEl) {
+      answerAreaEl.querySelectorAll('input').forEach(el => el.classList.remove('active-box'));
+      if (inputEl) {
+        inputEl.classList.add('active-box');
+        activeInputId = inputEl.id;
+      }
+    }
+
+    function bindInputEvents() {
+      const inputs = answerAreaEl.querySelectorAll('input');
+      inputs.forEach(input => {
+        input.addEventListener('focus', () => setActiveInput(input));
+        input.addEventListener('click', () => setActiveInput(input));
+        input.addEventListener('input', () => {
+          if (input.value.length > 2) {
+            input.value = input.value.slice(0, 2);
+          }
+          input.classList.remove('wrong-box', 'correct-box');
+          saveInputToState(input.id, input.value);
+        });
+      });
+    }
+
+    function saveInputToState(id, val) {
+      if (id.startsWith('q1_')) {
+        userAnswers.q1[id.replace('q1_', '')] = val;
+      } else if (id.startsWith('q2_')) {
+        userAnswers.q2[id.replace('q2_', '')] = val;
+      } else if (id.startsWith('q3_')) {
+        const key = id.replace('q3_', '');
+        userAnswers.q3[key] = val;
+        if (key === 'rightRoom') {
+          const preview = document.getElementById('houseRightPreview');
+          if (preview) preview.textContent = val === '' ? '?' : val;
+        }
+      }
+    }
+
+    // Keypad clicks
+    document.querySelectorAll('.keypad-btn[data-num]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        playTapSound();
+        const target = activeInputId ? document.getElementById(activeInputId) : answerAreaEl.querySelector('input');
+        if (!target) return;
+        const digit = btn.getAttribute('data-num');
+        target.value = digit;
+        target.classList.remove('wrong-box', 'correct-box');
+        saveInputToState(target.id, target.value);
+
+        const allInputs = Array.from(answerAreaEl.querySelectorAll('input'));
+        const idx = allInputs.indexOf(target);
+        if (idx >= 0 && idx + 1 < allInputs.length) {
+          setActiveInput(allInputs[idx + 1]);
+        }
+      });
+    });
+
+    document.getElementById('keypadClear').addEventListener('click', () => {
+      playTapSound();
+      const target = activeInputId ? document.getElementById(activeInputId) : null;
+      if (!target) return;
+      target.value = '';
+      target.classList.remove('wrong-box', 'correct-box');
+      saveInputToState(target.id, '');
+    });
+
+    // --- Answer Validation & Grade 1 Explanations ---
+    function getCorrectPraise(qId) {
+      if (qId === 1) return '5 bunga ditambah 4 bunga sama dengan 9 bunga. Kamu pintar berhitung!';
+      if (qId === 2) return '7 ikan dikurangi 2 ikan yang pergi sama dengan 5 ikan. Keren!';
+      return 'Kamar kanannya angka 3, dan semua 4 kalimat matematikamu benar semua! Hebat sekali!';
+    }
+
+    function showFeedback(isCorrect, heading, text, visualHTML = '') {
+      feedbackBoxEl.classList.remove('hidden', 'bg-emerald-50', 'border-emerald-400', 'bg-rose-50', 'border-rose-300');
+      if (isCorrect) {
+        feedbackBoxEl.classList.add('bg-emerald-50', 'border-emerald-400');
+        feedbackIconEl.textContent = '🌟';
+        feedbackHeadingEl.className = 'text-lg sm:text-xl font-bold mb-1 text-emerald-800';
+        feedbackTextEl.className = 'text-base sm:text-lg font-semibold leading-relaxed text-emerald-900';
+      } else {
+        feedbackBoxEl.classList.add('bg-rose-50', 'border-rose-300');
+        feedbackIconEl.textContent = '💡';
+        feedbackHeadingEl.className = 'text-lg sm:text-xl font-bold mb-1 text-rose-800';
+        feedbackTextEl.className = 'text-base sm:text-lg font-semibold leading-relaxed text-rose-900';
+      }
+      feedbackHeadingEl.textContent = heading;
+      feedbackTextEl.innerHTML = text;
+      feedbackVisualEl.innerHTML = visualHTML;
+    }
+
+    function checkCurrentQuestion() {
+      const q = questions[currentIdx];
+      if (q.type === 'addition_flowers') {
+        checkFlowers();
+      } else if (q.type === 'subtraction_fish') {
+        checkFish();
+      } else if (q.type === 'number_house') {
+        checkHouse();
+      }
+      renderProgress();
+    }
+
+    function checkFlowers() {
+      const aEl = document.getElementById('q1_a');
+      const bEl = document.getElementById('q1_b');
+      const sumEl = document.getElementById('q1_sum');
+      const a = Number(aEl.value);
+      const b = Number(bEl.value);
+      const sum = Number(sumEl.value);
+
+      if (aEl.value === '' || bEl.value === '' || sumEl.value === '') {
+        playWrongSound();
+        showFeedback(false, 'Kotaknya masih ada yang kosong nih!', 'Ayo isi semua kotak angkanya dulu ya, baru kita cek sama-sama.');
+        return;
+      }
+
+      const aOk = a === 5;
+      const bOk = b === 4;
+      const sumOk = sum === 9;
+
+      aEl.classList.toggle('correct-box', aOk);
+      aEl.classList.toggle('wrong-box', !aOk);
+      bEl.classList.toggle('correct-box', bOk);
+      bEl.classList.toggle('wrong-box', !bOk);
+      sumEl.classList.toggle('correct-box', sumOk);
+      sumEl.classList.toggle('wrong-box', !sumOk);
+
+      if (aOk && bOk && sumOk) {
+        results[0] = true;
+        playSuccessSound();
+        fireConfetti();
+        showFeedback(true, 'Yey, Benar Sekali! ⭐', getCorrectPraise(1));
+        nextBtn.classList.remove('hidden');
+      } else {
+        results[0] = false;
+        playWrongSound();
+        let tips = [];
+        if (!aOk) tips.push('🌸 Hitung bunga di <strong>kotak kiri</strong>: ada 1, 2, 3, 4, <strong>5</strong> bunga.');
+        if (!bOk) tips.push('🌸 Hitung bunga di <strong>kotak kanan</strong>: ada 1, 2, 3, <strong>4</strong> bunga.');
+        if (!sumOk) tips.push('🧮 Hitung <strong>semua bunganya</strong> bersama-sama: 5 ditambah 4 jadi 1, 2, 3, 4, 5, 6, 7, 8, <strong>9</strong>!');
+        showFeedback(
+          false,
+          'Belum tepat, yuk hitung pelan-pelan!',
+          tips.join('<br>'),
+          `<div class="bg-white rounded-xl p-2.5 border border-rose-200 text-sm font-bold text-slate-700 inline-block">Ingat: 5 + 4 = 9 🌸</div>`
+        );
+      }
+    }
+
+    function checkFish() {
+      const remEl = document.getElementById('q2_rem');
+      if (remEl.value === '') {
+        playWrongSound();
+        showFeedback(false, 'Kotaknya masih kosong nih!', 'Isi dulu ya berapa ikan yang masih tinggal di kotak jawaban.');
+        return;
+      }
+
+      const rem = Number(remEl.value);
+      if (rem === 5) {
+        remEl.classList.add('correct-box');
+        remEl.classList.remove('wrong-box');
+        results[1] = true;
+        playSuccessSound();
+        fireConfetti();
+        showFeedback(true, 'Pintar! Jawabanmu Benar! ⭐', getCorrectPraise(2));
+        nextBtn.classList.remove('hidden');
+      } else {
+        remEl.classList.add('wrong-box');
+        remEl.classList.remove('correct-box');
+        results[1] = false;
+        playWrongSound();
+        showFeedback(
+          false,
+          'Ups, coba hitung lagi ya!',
+          'Tadinya ada <strong>7</strong> ikan. Lalu <strong>2</strong> ikan pergi (yang disilang ❌).<br>Yuk hitung ikan yang <strong>tidak disilang</strong>: 1, 2, 3, 4, <strong>5</strong>!<br>Atau hitung mundur dari 7: <em>6, 5</em>. Jadi sisanya ada <strong>5</strong> ikan.',
+          `<div class="bg-white rounded-xl p-2.5 border border-rose-200 text-sm font-bold text-slate-700 inline-block">🐟🐟🐟🐟🐟 (5 tinggal) &nbsp;|&nbsp; ❌❌ (2 pergi)</div>`
+        );
+      }
+    }
+
+    function checkHouse() {
+      const rightEl = document.getElementById('q3_rightRoom');
+      const ids = [
+        'q3_rightRoom',
+        'q3_add1a', 'q3_add1b', 'q3_add1c',
+        'q3_add2a', 'q3_add2b', 'q3_add2c',
+        'q3_sub1a', 'q3_sub1b', 'q3_sub1c',
+        'q3_sub2a', 'q3_sub2b', 'q3_sub2c'
+      ];
+
+      const empty = ids.some(id => document.getElementById(id).value === '');
+      if (empty) {
+        playWrongSound();
+        showFeedback(false, 'Masih ada kotak yang kosong!', 'Ayo isi angka di kamar kanan dan keempat kalimat matematikanya ya!');
+        return;
+      }
+
+      const rightOk = Number(rightEl.value) === 3;
+      rightEl.classList.toggle('correct-box', rightOk);
+      rightEl.classList.toggle('wrong-box', !rightOk);
+
+      const add1 = [Number(document.getElementById('q3_add1a').value), Number(document.getElementById('q3_add1b').value), Number(document.getElementById('q3_add1c').value)];
+      const add2 = [Number(document.getElementById('q3_add2a').value), Number(document.getElementById('q3_add2b').value), Number(document.getElementById('q3_add2c').value)];
+      const sub1 = [Number(document.getElementById('q3_sub1a').value), Number(document.getElementById('q3_sub1b').value), Number(document.getElementById('q3_sub1c').value)];
+      const sub2 = [Number(document.getElementById('q3_sub2a').value), Number(document.getElementById('q3_sub2b').value), Number(document.getElementById('q3_sub2c').value)];
+
+      const isValidAdd = (arr) => arr[2] === 9 && ((arr[0] === 6 && arr[1] === 3) || (arr[0] === 3 && arr[1] === 6));
+      const isValidSub = (arr) => arr[0] === 9 && ((arr[1] === 6 && arr[2] === 3) || (arr[1] === 3 && arr[2] === 6));
+
+      const add1Ok = isValidAdd(add1);
+      const add2Ok = isValidAdd(add2) && !(add1[0] === add2[0] && add1[1] === add2[1]);
+      const sub1Ok = isValidSub(sub1);
+      const sub2Ok = isValidSub(sub2) && !(sub1[1] === sub2[1] && sub1[2] === sub2[2]);
+
+      const markGroup = (prefix, ok) => {
+        ['a', 'b', 'c'].forEach(s => {
+          const el = document.getElementById(prefix + s);
+          el.classList.toggle('correct-box', ok);
+          el.classList.toggle('wrong-box', !ok);
+        });
+      };
+
+      markGroup('q3_add1', add1Ok);
+      markGroup('q3_add2', add2Ok);
+      markGroup('q3_sub1', sub1Ok);
+      markGroup('q3_sub2', sub2Ok);
+
+      if (rightOk && add1Ok && add2Ok && sub1Ok && sub2Ok) {
+        results[2] = true;
+        playSuccessSound();
+        fireConfetti();
+        showFeedback(true, 'Luar Biasa! Semua Benar! ⭐', getCorrectPraise(3));
+        nextBtn.classList.remove('hidden');
+      } else {
+        results[2] = false;
+        playWrongSound();
+        let msgs = [];
+        if (!rightOk) {
+          msgs.push('🏠 <strong>Kamar kanan:</strong> Hitung dari <strong>6</strong> sampai <strong>9</strong> ya: <em>7, 8, 9</em> (ada 3 langkah!). Jadi kamar kanan diisi angka <strong>3</strong>.');
+        }
+        if (!add1Ok || !add2Ok) {
+          msgs.push('➕ <strong>Penjumlahan:</strong> Gabungkan dua kamar kecil jadi angka atap (9). Bisa <strong>6 + 3 = 9</strong> dan dibalik jadi <strong>3 + 6 = 9</strong>.');
+        }
+        if (!sub1Ok || !sub2Ok) {
+          msgs.push('➖ <strong>Pengurangan:</strong> Mulai dari angka paling besar di atap (9). Jadi <strong>9 − 6 = 3</strong> dan <strong>9 − 3 = 6</strong>.');
+        }
+        showFeedback(
+          false,
+          'Yuk perbaiki pelan-pelan!',
+          msgs.join('<br>')
+        );
+      }
+    }
+
+    function fireConfetti() {
+      if (typeof confetti === 'function') {
+        confetti({
+          particleCount: 65,
+          spread: 70,
+          origin: { y: 0.65 }
+        });
+      }
+    }
+
+    function showSummary() {
+      quizContainer.classList.add('hidden');
+      document.getElementById('progressBar').classList.add('hidden');
+      summaryScreen.classList.remove('hidden');
+
+      const starsEarned = results.filter(r => r === true).length;
+      document.getElementById('summaryMessage').textContent =
+        starsEarned === 3
+          ? 'Kamu berhasil mengumpulkan semua 3 bintang emas! Kapi sangat bangga padamu!'
+          : `Kamu berhasil mengumpulkan ${starsEarned} dari 3 bintang! Ayo berlatih lagi supaya dapat 3 bintang!`;
+
+      document.getElementById('summaryStars').innerHTML = results.map((res, i) => `
+        <div class="flex flex-col items-center">
+          <div class="text-5xl ${res ? 'bounce-slow' : 'opacity-30 grayscale'}">⭐</div>
+          <span class="text-xs font-bold text-slate-600 mt-1">Soal ${i + 1}</span>
+        </div>
+      `).join('');
+
+      document.getElementById('summaryList').innerHTML = `
+        <li>🌸 <strong>Soal 1:</strong> 5 + 4 = 9 ${results[0] ? '✅' : '⏳'}</li>
+        <li>🐟 <strong>Soal 2:</strong> 7 − 2 = 5 ${results[1] ? '✅' : '⏳'}</li>
+        <li>🏠 <strong>Soal 3:</strong> Rumah Bilangan 9 (6 dan 3) ${results[2] ? '✅' : '⏳'}</li>
+      `;
+
+      if (starsEarned === 3) {
+        playSuccessSound();
+        fireConfetti();
+      }
+    }
+
+    // --- Event Listeners ---
+    checkBtn.addEventListener('click', checkCurrentQuestion);
+
+    prevBtn.addEventListener('click', () => {
+      if (currentIdx > 0) {
+        currentIdx--;
+        renderQuestion();
+      }
+    });
+
+    nextBtn.addEventListener('click', () => {
+      if (currentIdx < questions.length - 1) {
+        currentIdx++;
+        renderQuestion();
+      } else {
+        showSummary();
+      }
+    });
+
+    document.getElementById('restartBtn').addEventListener('click', () => {
+      currentIdx = 0;
+      results[0] = null;
+      results[1] = null;
+      results[2] = null;
+      userAnswers.q1 = { a: '', b: '', sum: '' };
+      userAnswers.q2 = { rem: '' };
+      userAnswers.q3 = {
+        rightRoom: '',
+        add1a: '', add1b: '', add1c: '',
+        add2a: '', add2b: '', add2c: '',
+        sub1a: '', sub1b: '', sub1c: '',
+        sub2a: '', sub2b: '', sub2c: ''
+      };
+      summaryScreen.classList.add('hidden');
+      quizContainer.classList.remove('hidden');
+      document.getElementById('progressBar').classList.remove('hidden');
+      renderQuestion();
+    });
+
+    soundToggleBtn.addEventListener('click', () => {
+      soundEnabled = !soundEnabled;
+      document.getElementById('soundIcon').textContent = soundEnabled ? '🔊' : '🔇';
+      document.getElementById('soundLabel').textContent = soundEnabled ? 'Suara: Nyala' : 'Suara: Mati';
+      if (soundEnabled) playTapSound();
+    });
+
+    readAloudBtn.addEventListener('click', () => {
+      if (!('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      const q = questions[currentIdx];
+      const utter = new SpeechSynthesisUtterance(q.prompt.replace(/[🌸🐟🏠❌]/g, ''));
+      utter.lang = 'id-ID';
+      utter.rate = 0.92;
+      window.speechSynthesis.speak(utter);
+    });
+
+    if (!('speechSynthesis' in window)) {
+      readAloudBtn.classList.add('hidden');
+    }
+
+    // Initial render
+    renderQuestion();
+  </script>
+</body>
+</html>
